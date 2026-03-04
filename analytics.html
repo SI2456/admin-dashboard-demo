@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — SaaSBoard Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ─── SIDEBAR ─────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <div class="sidebar-brand">Saas<span>Board</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Main</div>
+        <a href="dashboard.html" class="nav-link">
+          <i class="ph-bold ph-squares-four"></i><span>Dashboard</span>
+        </a>
+        <a href="users.html" class="nav-link">
+          <i class="ph-bold ph-users-three"></i><span>Users</span>
+        </a>
+        <a href="analytics.html" class="nav-link active">
+          <i class="ph-bold ph-chart-line-up"></i><span>Analytics</span>
+        </a>
+        <a href="notifications.html" class="nav-link">
+          <i class="ph-bold ph-bell-ringing"></i><span>Notifications</span>
+          <span class="badge">4</span>
+        </a>
+        <div class="nav-section-title">Account</div>
+        <a href="settings.html" class="nav-link">
+          <i class="ph-bold ph-gear-six"></i><span>Settings</span>
+        </a>
+        <a href="profile.html" class="nav-link">
+          <i class="ph-bold ph-user-circle"></i><span>Profile</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">RA</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Rajesh Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+          <i class="ph-bold ph-caret-up-down" style="color: var(--text-tertiary); font-size: 14px;"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── MAIN CONTENT ────────────────────────────────────── -->
+    <main class="main-content">
+
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar">
+            <i class="ph-bold ph-list"></i>
+          </button>
+          <div class="search-box">
+            <i class="ph-bold ph-magnifying-glass"></i>
+            <input type="text" placeholder="Search anything… (Ctrl+K)">
+          </div>
+        </div>
+        <div class="navbar-right">
+          <button class="navbar-btn" id="darkModeBtn" aria-label="Toggle dark mode">
+            <i class="ph-bold ph-moon" id="darkModeIcon"></i>
+          </button>
+          <div class="dropdown">
+            <button class="navbar-btn" data-dropdown="notifDropdown" aria-label="Notifications">
+              <i class="ph-bold ph-bell"></i><span class="notification-dot"></span>
+            </button>
+            <div class="dropdown-menu" id="notifDropdown" style="width: 300px;">
+              <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-color);">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Notifications</div>
+              </div>
+              <a href="notifications.html" class="dropdown-item" style="justify-content: center; color: var(--primary-500); font-weight: 600; font-size: 13px;">View all notifications</a>
+            </div>
+          </div>
+          <div class="navbar-divider"></div>
+          <div class="dropdown">
+            <div class="navbar-user" data-dropdown="userDropdown">
+              <div class="navbar-user-avatar">RA</div>
+              <div class="navbar-user-info">
+                <div class="navbar-user-name">Rajesh Admin</div>
+                <div class="navbar-user-role">Administrator</div>
+              </div>
+              <i class="ph-bold ph-caret-down" style="color: var(--text-tertiary); font-size: 12px; margin-left: 2px;"></i>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <a href="profile.html" class="dropdown-item"><i class="ph-bold ph-user"></i><span>My Profile</span></a>
+              <a href="settings.html" class="dropdown-item"><i class="ph-bold ph-gear"></i><span>Settings</span></a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" style="color: var(--danger);"><i class="ph-bold ph-sign-out"></i><span>Sign Out</span></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ─── PAGE CONTENT ────────────────────────────────────── -->
+      <div class="page-content">
+
+        <div class="page-header animate-fade-in-up">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h1 class="page-title">Analytics</h1>
+              <p class="page-subtitle">Deep dive into your platform's performance and growth metrics.</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-outline" style="font-size: 12.5px; padding: 7px 14px;">
+                <i class="ph-bold ph-calendar-blank" style="font-size: 14px;"></i>
+                Last 12 Months
+              </button>
+              <button class="btn btn-outline" style="font-size: 12.5px; padding: 7px 14px;">
+                <i class="ph-bold ph-download-simple" style="font-size: 14px;"></i>
+                Export Report
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── KPI Cards ──────────────────────────────────────── -->
+        <div class="stats-grid animate-fade-in-up animate-delay-1">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon green"><i class="ph-bold ph-currency-dollar"></i></div>
+              <div class="stat-card-trend up"><i class="ph-bold ph-trend-up" style="font-size: 12px;"></i>18.2%</div>
+            </div>
+            <div class="stat-card-value">$45,200</div>
+            <div class="stat-card-label">Total Revenue</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon blue"><i class="ph-bold ph-eye"></i></div>
+              <div class="stat-card-trend up"><i class="ph-bold ph-trend-up" style="font-size: 12px;"></i>22.4%</div>
+            </div>
+            <div class="stat-card-value">284K</div>
+            <div class="stat-card-label">Page Views</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon purple"><i class="ph-bold ph-chart-bar"></i></div>
+              <div class="stat-card-trend up"><i class="ph-bold ph-trend-up" style="font-size: 12px;"></i>4.6%</div>
+            </div>
+            <div class="stat-card-value">3.2%</div>
+            <div class="stat-card-label">Conversion Rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon amber"><i class="ph-bold ph-timer"></i></div>
+              <div class="stat-card-trend down"><i class="ph-bold ph-trend-down" style="font-size: 12px;"></i>1.8%</div>
+            </div>
+            <div class="stat-card-value">4m 32s</div>
+            <div class="stat-card-label">Avg. Session Duration</div>
+          </div>
+        </div>
+
+        <!-- ─── Revenue Chart (Full Width) ─────────────────────── -->
+        <div class="chart-card animate-fade-in-up animate-delay-2" style="margin-bottom: 24px;">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Monthly Revenue Trend</div>
+              <div class="chart-card-subtitle">Year-over-year revenue performance</div>
+            </div>
+            <div class="chart-filter-btns">
+              <button class="chart-filter-btn active">12M</button>
+              <button class="chart-filter-btn">6M</button>
+              <button class="chart-filter-btn">30D</button>
+            </div>
+          </div>
+          <div class="chart-container" style="height: 320px;">
+            <canvas id="analyticsRevenueChart"></canvas>
+          </div>
+        </div>
+
+        <!-- ─── Two-Column Charts ──────────────────────────────── -->
+        <div class="charts-grid animate-fade-in-up animate-delay-3">
+
+          <!-- User Growth -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div class="chart-card-title">User Growth</div>
+                <div class="chart-card-subtitle">New users vs churn per month</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="userGrowthChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Traffic Sources -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div class="chart-card-title">Traffic Sources</div>
+                <div class="chart-card-subtitle">Visitors by acquisition channel</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="trafficSourcesBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── Sales Statistics (Full Width) ──────────────────── -->
+        <div class="chart-card animate-fade-in-up animate-delay-4" style="margin-top: 24px;">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Sales Statistics</div>
+              <div class="chart-card-subtitle">Subscriptions, One-time, and Enterprise revenue streams</div>
+            </div>
+          </div>
+          <div class="chart-container" style="height: 300px;">
+            <canvas id="salesChart"></canvas>
+          </div>
+        </div>
+
+        <!-- ─── Top Pages Table ────────────────────────────────── -->
+        <div class="table-card animate-fade-in-up animate-delay-5" style="margin-top: 24px;">
+          <div class="table-card-header">
+            <div class="table-card-title">Top Performing Pages</div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Page</th>
+                  <th>Views</th>
+                  <th>Unique Visitors</th>
+                  <th>Bounce Rate</th>
+                  <th>Avg. Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600;">/pricing</td>
+                  <td>42,580</td>
+                  <td>31,240</td>
+                  <td><span style="color: var(--success);">24.3%</span></td>
+                  <td>3m 45s</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">/features</td>
+                  <td>38,120</td>
+                  <td>28,900</td>
+                  <td><span style="color: var(--success);">31.2%</span></td>
+                  <td>2m 58s</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">/blog/saas-guide</td>
+                  <td>29,340</td>
+                  <td>24,100</td>
+                  <td><span style="color: var(--warning);">42.8%</span></td>
+                  <td>5m 12s</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">/signup</td>
+                  <td>22,890</td>
+                  <td>19,450</td>
+                  <td><span style="color: var(--success);">18.6%</span></td>
+                  <td>1m 32s</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">/docs/api</td>
+                  <td>18,650</td>
+                  <td>12,320</td>
+                  <td><span style="color: var(--danger);">56.4%</span></td>
+                  <td>6m 48s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/charts.js"></script>
+</body>
+</html>

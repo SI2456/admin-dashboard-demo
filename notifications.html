@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — SaaSBoard Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ─── SIDEBAR ─────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <div class="sidebar-brand">Saas<span>Board</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Main</div>
+        <a href="dashboard.html" class="nav-link"><i class="ph-bold ph-squares-four"></i><span>Dashboard</span></a>
+        <a href="users.html" class="nav-link"><i class="ph-bold ph-users-three"></i><span>Users</span></a>
+        <a href="analytics.html" class="nav-link"><i class="ph-bold ph-chart-line-up"></i><span>Analytics</span></a>
+        <a href="notifications.html" class="nav-link active"><i class="ph-bold ph-bell-ringing"></i><span>Notifications</span><span class="badge">4</span></a>
+        <div class="nav-section-title">Account</div>
+        <a href="settings.html" class="nav-link"><i class="ph-bold ph-gear-six"></i><span>Settings</span></a>
+        <a href="profile.html" class="nav-link"><i class="ph-bold ph-user-circle"></i><span>Profile</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">RA</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Rajesh Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+          <i class="ph-bold ph-caret-up-down" style="color: var(--text-tertiary); font-size: 14px;"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── MAIN CONTENT ────────────────────────────────────── -->
+    <main class="main-content">
+
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar"><i class="ph-bold ph-list"></i></button>
+          <div class="search-box">
+            <i class="ph-bold ph-magnifying-glass"></i>
+            <input type="text" placeholder="Search anything… (Ctrl+K)">
+          </div>
+        </div>
+        <div class="navbar-right">
+          <button class="navbar-btn" id="darkModeBtn" aria-label="Toggle dark mode"><i class="ph-bold ph-moon" id="darkModeIcon"></i></button>
+          <div class="navbar-divider"></div>
+          <div class="dropdown">
+            <div class="navbar-user" data-dropdown="userDropdown">
+              <div class="navbar-user-avatar">RA</div>
+              <div class="navbar-user-info"><div class="navbar-user-name">Rajesh Admin</div><div class="navbar-user-role">Administrator</div></div>
+              <i class="ph-bold ph-caret-down" style="color: var(--text-tertiary); font-size: 12px; margin-left: 2px;"></i>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <a href="profile.html" class="dropdown-item"><i class="ph-bold ph-user"></i><span>My Profile</span></a>
+              <a href="settings.html" class="dropdown-item"><i class="ph-bold ph-gear"></i><span>Settings</span></a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" style="color: var(--danger);"><i class="ph-bold ph-sign-out"></i><span>Sign Out</span></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ─── PAGE CONTENT ────────────────────────────────────── -->
+      <div class="page-content">
+
+        <div class="page-header animate-fade-in-up">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h1 class="page-title">Notifications</h1>
+              <p class="page-subtitle">Stay on top of activity, alerts, and messages.</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-outline" style="font-size: 12.5px; padding: 7px 14px;">
+                <i class="ph-bold ph-checks" style="font-size: 14px;"></i>
+                Mark All as Read
+              </button>
+              <button class="btn btn-outline" style="font-size: 12.5px; padding: 7px 14px;">
+                <i class="ph-bold ph-gear" style="font-size: 14px;"></i>
+                Preferences
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── Tabs ───────────────────────────────────────────── -->
+        <div class="tabs animate-fade-in-up animate-delay-1" data-tab-group="notifTabs">
+          <button class="tab-btn active" data-tab="all">All</button>
+          <button class="tab-btn" data-tab="activity">Activity</button>
+          <button class="tab-btn" data-tab="system">System Alerts</button>
+          <button class="tab-btn" data-tab="messages">Messages</button>
+        </div>
+
+        <div id="notifTabs">
+
+          <!-- ─── ALL NOTIFICATIONS ──────────────────────────────── -->
+          <div class="tab-content active" data-tab-content="all">
+            <div class="table-card animate-fade-in-up animate-delay-2">
+
+              <!-- Today -->
+              <div style="padding: 12px 20px; background: var(--bg-body); border-bottom: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary);">Today</div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--info-light); color: var(--info);">
+                  <i class="ph-bold ph-user-plus"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">New user registration</div>
+                  <div class="notification-text">Siddharth Kumar created an account and is awaiting email verification.</div>
+                  <div class="notification-time">2 minutes ago</div>
+                </div>
+                <div class="notification-unread"></div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--success-light); color: var(--success);">
+                  <i class="ph-bold ph-currency-dollar"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">Payment received</div>
+                  <div class="notification-text">Enterprise plan payment of $1,250 from TechCorp Industries was processed successfully.</div>
+                  <div class="notification-time">15 minutes ago</div>
+                </div>
+                <div class="notification-unread"></div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--warning-light); color: var(--warning);">
+                  <i class="ph-bold ph-warning"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">Server CPU usage high</div>
+                  <div class="notification-text">Production server CPU utilization reached 92%. Consider scaling up resources to maintain performance.</div>
+                  <div class="notification-time">1 hour ago</div>
+                </div>
+                <div class="notification-unread"></div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: #f3e8ff; color: #9333ea;">
+                  <i class="ph-bold ph-chat-dots"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">New message from Priya Reddy</div>
+                  <div class="notification-text">"Hey, the analytics dashboard update looks fantastic! Can we schedule a review meeting?"</div>
+                  <div class="notification-time">2 hours ago</div>
+                </div>
+                <div class="notification-unread"></div>
+              </div>
+
+              <!-- Yesterday -->
+              <div style="padding: 12px 20px; background: var(--bg-body); border-bottom: 1px solid var(--border-color); border-top: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary);">Yesterday</div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--success-light); color: var(--success);">
+                  <i class="ph-bold ph-check-circle"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">Deployment successful</div>
+                  <div class="notification-text">Version 2.4.1 was deployed to production without any errors. All health checks passed.</div>
+                  <div class="notification-time">Yesterday, 6:45 PM</div>
+                </div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--danger-light); color: var(--danger);">
+                  <i class="ph-bold ph-x-circle"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">Failed login attempt</div>
+                  <div class="notification-text">3 consecutive failed login attempts detected for user <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="670a02021506490c27020a060e0b4904080a">[email&#160;protected]</a> from IP 192.168.1.45.</div>
+                  <div class="notification-time">Yesterday, 3:20 PM</div>
+                </div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--info-light); color: var(--info);">
+                  <i class="ph-bold ph-chart-line-up"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">Weekly report generated</div>
+                  <div class="notification-text">Your automated weekly performance report for Feb 24 – Mar 2 is ready. Revenue is up 18.2%.</div>
+                  <div class="notification-time">Yesterday, 9:00 AM</div>
+                </div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--warning-light); color: var(--warning);">
+                  <i class="ph-bold ph-database"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">Database backup completed</div>
+                  <div class="notification-text">Automated nightly backup completed. 2.4 GB backed up to cloud storage in 3m 12s.</div>
+                  <div class="notification-time">Yesterday, 2:00 AM</div>
+                </div>
+              </div>
+
+              <!-- Older -->
+              <div style="padding: 12px 20px; background: var(--bg-body); border-bottom: 1px solid var(--border-color); border-top: 1px solid var(--border-color);">
+                <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary);">Earlier This Week</div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: #f3e8ff; color: #9333ea;">
+                  <i class="ph-bold ph-star"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">Feature request trending</div>
+                  <div class="notification-text">"Multi-workspace support" has been upvoted by 48 users and is now the top feature request.</div>
+                  <div class="notification-time">3 days ago</div>
+                </div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--success-light); color: var(--success);">
+                  <i class="ph-bold ph-trophy"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-title">Milestone reached!</div>
+                  <div class="notification-text">Congratulations! Your platform just crossed 12,000 registered users. Growth rate is accelerating.</div>
+                  <div class="notification-time">5 days ago</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ─── ACTIVITY TAB ───────────────────────────────────── -->
+          <div class="tab-content" data-tab-content="activity">
+            <div class="table-card">
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--info-light); color: var(--info);"><i class="ph-bold ph-user-plus"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">New user registration</div>
+                  <div class="notification-text">Siddharth Kumar created an account.</div>
+                  <div class="notification-time">2 minutes ago</div>
+                </div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--success-light); color: var(--success);"><i class="ph-bold ph-currency-dollar"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Payment received — $1,250</div>
+                  <div class="notification-text">Enterprise plan from TechCorp Industries.</div>
+                  <div class="notification-time">15 minutes ago</div>
+                </div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--success-light); color: var(--success);"><i class="ph-bold ph-check-circle"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Deployment v2.4.1 successful</div>
+                  <div class="notification-text">All health checks passed without errors.</div>
+                  <div class="notification-time">Yesterday, 6:45 PM</div>
+                </div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--success-light); color: var(--success);"><i class="ph-bold ph-trophy"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">12,000 users milestone</div>
+                  <div class="notification-text">Platform crossed 12,000 registered users.</div>
+                  <div class="notification-time">5 days ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── SYSTEM ALERTS TAB ──────────────────────────────── -->
+          <div class="tab-content" data-tab-content="system">
+            <div class="table-card">
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--warning-light); color: var(--warning);"><i class="ph-bold ph-warning"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Server CPU usage at 92%</div>
+                  <div class="notification-text">Consider scaling up resources to maintain performance.</div>
+                  <div class="notification-time">1 hour ago</div>
+                </div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--danger-light); color: var(--danger);"><i class="ph-bold ph-x-circle"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Failed login attempts detected</div>
+                  <div class="notification-text">3 consecutive failed attempts for <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="127f777760733c7952777f737b7e3c717d7f">[email&#160;protected]</a>.</div>
+                  <div class="notification-time">Yesterday, 3:20 PM</div>
+                </div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--warning-light); color: var(--warning);"><i class="ph-bold ph-database"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Database backup completed</div>
+                  <div class="notification-text">2.4 GB backed up to cloud storage in 3m 12s.</div>
+                  <div class="notification-time">Yesterday, 2:00 AM</div>
+                </div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--info-light); color: var(--info);"><i class="ph-bold ph-chart-line-up"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Weekly report generated</div>
+                  <div class="notification-text">Feb 24 – Mar 2 performance report is ready.</div>
+                  <div class="notification-time">Yesterday, 9:00 AM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── MESSAGES TAB ───────────────────────────────────── -->
+          <div class="tab-content" data-tab-content="messages">
+            <div class="table-card">
+              <div class="notification-item">
+                <div class="notification-icon" style="background: #f3e8ff; color: #9333ea;"><i class="ph-bold ph-chat-dots"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Priya Reddy</div>
+                  <div class="notification-text">"Hey, the analytics dashboard update looks fantastic! Can we schedule a review meeting?"</div>
+                  <div class="notification-time">2 hours ago</div>
+                </div>
+                <div class="notification-unread"></div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--info-light); color: var(--info);"><i class="ph-bold ph-chat-dots"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Vikram Nair</div>
+                  <div class="notification-text">"I've pushed the API rate limiting changes to staging. Can you review when you get a chance?"</div>
+                  <div class="notification-time">5 hours ago</div>
+                </div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--success-light); color: var(--success);"><i class="ph-bold ph-chat-dots"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Ananya Das</div>
+                  <div class="notification-text">"The user onboarding flow is tested and ready. Shall we roll it out to all new signups?"</div>
+                  <div class="notification-time">Yesterday, 4:30 PM</div>
+                </div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-icon" style="background: var(--warning-light); color: var(--warning);"><i class="ph-bold ph-chat-dots"></i></div>
+                <div class="notification-content">
+                  <div class="notification-title">Rohan Joshi</div>
+                  <div class="notification-text">"Quick heads up — the export feature has a minor bug with date formatting. I'll fix it tomorrow."</div>
+                  <div class="notific

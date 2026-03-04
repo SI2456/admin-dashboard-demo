@@ -1,0 +1,477 @@
+<!--
+  ============================================================
+  COMPONENT: Card Variants
+  SaaSBoard Pro — Reusable Component Reference
+  ============================================================
+
+  This file contains all reusable card patterns used across
+  the template. Copy any card into your page and customize.
+
+  DEPENDENCIES:
+  - assets/css/style.css
+  - Phosphor Icons CDN
+
+  COLOR VARIANTS FOR ICONS:
+  - .blue    → Info / Users
+  - .green   → Success / Revenue
+  - .purple  → Analytics / Sessions
+  - .amber   → Warning / Signups
+
+  TREND VARIANTS:
+  - .up   → Green arrow + background
+  - .down → Red arrow + background
+  ============================================================
+-->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     1. STAT CARD — Key metric with icon and trend
+     ═══════════════════════════════════════════════════════════ -->
+
+<div class="stat-card">
+  <div class="stat-card-header">
+    <!-- Icon: swap class to blue | green | purple | amber -->
+    <div class="stat-card-icon blue">
+      <i class="ph-bold ph-users"></i>
+    </div>
+    <!-- Trend: swap class to up | down -->
+    <div class="stat-card-trend up">
+      <i class="ph-bold ph-trend-up" style="font-size: 12px;"></i>
+      12.5%
+    </div>
+  </div>
+  <div class="stat-card-value">12,450</div>
+  <div class="stat-card-label">Total Users</div>
+</div>
+
+<!--
+  STAT CARDS GRID (place 2-4 cards inside):
+
+  <div class="stats-grid">
+    <div class="stat-card">...</div>
+    <div class="stat-card">...</div>
+    <div class="stat-card">...</div>
+    <div class="stat-card">...</div>
+  </div>
+
+  Responsive: 4 cols → 2 cols (tablet) → 1 col (mobile)
+-->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     2. CHART CARD — Container for any Chart.js canvas
+     ═══════════════════════════════════════════════════════════ -->
+
+<div class="chart-card">
+  <div class="chart-card-header">
+    <div>
+      <div class="chart-card-title">Monthly Revenue</div>
+      <div class="chart-card-subtitle">Revenue vs Expenses over the year</div>
+    </div>
+    <!-- Optional: Filter Buttons -->
+    <div class="chart-filter-btns">
+      <button class="chart-filter-btn active">12M</button>
+      <button class="chart-filter-btn">6M</button>
+      <button class="chart-filter-btn">30D</button>
+    </div>
+  </div>
+  <div class="chart-container">
+    <!-- Chart.js canvas — give it a unique ID -->
+    <canvas id="yourChartId"></canvas>
+  </div>
+</div>
+
+<!--
+  CHART GRID (two charts side by side):
+
+  <div class="charts-grid">
+    <div class="chart-card">...</div>
+    <div class="chart-card">...</div>
+  </div>
+
+  Ratio: 1.4fr : 1fr on desktop, stacks on tablet.
+-->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     3. CONTENT CARD — Generic container for forms, content
+     ═══════════════════════════════════════════════════════════ -->
+
+<div class="chart-card">
+  <div style="padding: 4px;">
+    <h3 style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">
+      Card Title
+    </h3>
+    <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">
+      Card description or subtitle text.
+    </p>
+
+    <!-- Your content goes here -->
+
+    <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px;">
+      <button class="btn btn-outline">Cancel</button>
+      <button class="btn btn-primary">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     4. NOTIFICATION CARD — Activity feed item
+     ═══════════════════════════════════════════════════════════ -->
+
+<div class="notification-item">
+  <!-- Icon: change background/color to match notification type -->
+  <div class="notification-icon" style="background: var(--info-light); color: var(--info);">
+    <i class="ph-bold ph-user-plus"></i>
+  </div>
+  <div class="notification-content">
+    <div class="notification-title">Notification Title</div>
+    <div class="notification-text">Notification description text with details about the event.</div>
+    <div class="notification-time">2 minutes ago</div>
+  </div>
+  <!-- Optional: unread dot indicator -->
+  <div class="notification-unread"></div>
+</div>
+
+<!--
+  NOTIFICATION COLOR SCHEMES:
+
+  Info:    background: var(--info-light);    color: var(--info);
+  Success: background: var(--success-light); color: var(--success);
+  Warning: background: var(--warning-light); color: var(--warning);
+  Danger:  background: var(--danger-light);  color: var(--danger);
+  Purple:  background: #f3e8ff;              color: #9333ea;
+-->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     5. FORM ELEMENTS — Reusable form components
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- Text Input -->
+<div class="form-group">
+  <label class="form-label">Field Label</label>
+  <input type="text" class="form-input" placeholder="Enter value…" value="">
+</div>
+
+<!-- Select Dropdown -->
+<div class="form-group">
+  <label class="form-label">Select Option</label>
+  <select class="form-select">
+    <option selected>Option One</option>
+    <option>Option Two</option>
+    <option>Option Three</option>
+  </select>
+</div>
+
+<!-- Textarea -->
+<div class="form-group">
+  <label class="form-label">Description</label>
+  <textarea class="form-textarea" rows="3" placeholder="Write here…"></textarea>
+</div>
+
+<!-- Toggle Switch -->
+<div style="display: flex; align-items: center; justify-content: space-between;">
+  <div>
+    <div style="font-size: 13.5px; font-weight: 600; color: var(--text-primary);">Setting Name</div>
+    <div style="font-size: 12.5px; color: var(--text-tertiary);">Description of what this toggle controls</div>
+  </div>
+  <label class="toggle-switch">
+    <input type="checkbox" data-setting="setting-id" checked>
+    <span class="toggle-slider"></span>
+  </label>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     6. BUTTON VARIANTS
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- Primary Button -->
+<button class="btn btn-primary">
+  <i class="ph-bold ph-plus" style="font-size: 16px;"></i>
+  Primary Action
+</button>
+
+<!-- Outline Button -->
+<button class="btn btn-outline">
+  <i class="ph-bold ph-download-simple" style="font-size: 14px;"></i>
+  Secondary Action
+</button>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     7. STATUS BADGES
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- Active -->
+<span class="badge-status active">
+  <span class="badge-status-dot"></span>Active
+</span>
+
+<!-- Pending -->
+<span class="badge-status pending">
+  <span class="badge-status-dot"></span>Pending
+</span>
+
+<!-- Inactive -->
+<span class="badge-status inactive">
+  <span class="badge-status-dot"></span>Inactive
+</span>
+
+<!-- Role Badge -->
+<span class="badge-role">Admin</span>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     8. MODAL DIALOG
+     ═══════════════════════════════════════════════════════════
+
+     Open:  document.getElementById('modalId').classList.add('active')
+     Close: document.getElementById('modalId').classList.remove('active')
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- Modal Backdrop + Container -->
+<div class="modal-overlay" id="exampleModal">
+  <div class="modal">
+    <!-- Header -->
+    <div class="modal-header">
+      <h3 class="modal-title">Modal Title</h3>
+      <button class="modal-close" onclick="this.closest('.modal-overlay').classList.remove('active')">
+        <i class="ph-bold ph-x"></i>
+      </button>
+    </div>
+    <!-- Body -->
+    <div class="modal-body">
+      <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
+        This is a reusable modal component. Place any content here — forms, confirmations,
+        detail views, or media. The modal supports scrollable content and auto-centers on screen.
+      </p>
+      <!-- Example: Form inside modal -->
+      <div class="form-group" style="margin-top: 16px;">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="user@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" rows="3" placeholder="Write your message…"></textarea>
+      </div>
+    </div>
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="this.closest('.modal-overlay').classList.remove('active')">Cancel</button>
+      <button class="btn btn-primary">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Trigger Button Example -->
+<button class="btn btn-primary" onclick="document.getElementById('exampleModal').classList.add('active')">
+  Open Modal
+</button>
+
+<!--
+  MODAL VARIANTS:
+
+  Small:   Add class="modal modal-sm" (max-width: 400px)
+  Default: class="modal" (max-width: 520px)
+  Large:   Add class="modal modal-lg" (max-width: 680px)
+
+  DANGER MODAL (delete confirmation):
+  - Change modal-title color to var(--danger)
+  - Use btn-danger for the confirm button
+  - Add a warning icon in the body
+-->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     9. ALERTS / TOASTS
+     ═══════════════════════════════════════════════════════════
+
+     Static alerts display inline within the page.
+     Toast notifications appear fixed at the top-right.
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- INLINE ALERTS (place anywhere in page content) -->
+
+<!-- Success Alert -->
+<div class="alert alert-success">
+  <div class="alert-icon">
+    <i class="ph-bold ph-check-circle"></i>
+  </div>
+  <div class="alert-content">
+    <div class="alert-title">Success</div>
+    <div class="alert-text">Your changes have been saved successfully.</div>
+  </div>
+  <button class="alert-close" onclick="this.parentElement.remove()">
+    <i class="ph-bold ph-x"></i>
+  </button>
+</div>
+
+<!-- Error Alert -->
+<div class="alert alert-error">
+  <div class="alert-icon">
+    <i class="ph-bold ph-warning-circle"></i>
+  </div>
+  <div class="alert-content">
+    <div class="alert-title">Error</div>
+    <div class="alert-text">Something went wrong. Please try again later.</div>
+  </div>
+  <button class="alert-close" onclick="this.parentElement.remove()">
+    <i class="ph-bold ph-x"></i>
+  </button>
+</div>
+
+<!-- Warning Alert -->
+<div class="alert alert-warning">
+  <div class="alert-icon">
+    <i class="ph-bold ph-warning"></i>
+  </div>
+  <div class="alert-content">
+    <div class="alert-title">Warning</div>
+    <div class="alert-text">Your storage is almost full. Consider upgrading your plan.</div>
+  </div>
+  <button class="alert-close" onclick="this.parentElement.remove()">
+    <i class="ph-bold ph-x"></i>
+  </button>
+</div>
+
+<!-- Info Alert -->
+<div class="alert alert-info">
+  <div class="alert-icon">
+    <i class="ph-bold ph-info"></i>
+  </div>
+  <div class="alert-content">
+    <div class="alert-title">Info</div>
+    <div class="alert-text">A new version of the dashboard is available. Refresh to update.</div>
+  </div>
+  <button class="alert-close" onclick="this.parentElement.remove()">
+    <i class="ph-bold ph-x"></i>
+  </button>
+</div>
+
+
+<!-- TOAST NOTIFICATIONS (fixed position, top-right) -->
+
+<!--
+  Place the .toast-container once in your page, then append
+  .toast elements to it dynamically via JavaScript.
+-->
+
+<div class="toast-container" id="toastContainer">
+
+  <!-- Success Toast -->
+  <div class="toast toast-success">
+    <div class="toast-icon">
+      <i class="ph-bold ph-check-circle"></i>
+    </div>
+    <div class="toast-content">
+      <div class="toast-title">Saved</div>
+      <div class="toast-text">Profile updated successfully.</div>
+    </div>
+    <button class="toast-close" onclick="this.parentElement.remove()">
+      <i class="ph-bold ph-x"></i>
+    </button>
+  </div>
+
+  <!-- Error Toast -->
+  <div class="toast toast-error">
+    <div class="toast-icon">
+      <i class="ph-bold ph-warning-circle"></i>
+    </div>
+    <div class="toast-content">
+      <div class="toast-title">Error</div>
+      <div class="toast-text">Failed to delete user. Try again.</div>
+    </div>
+    <button class="toast-close" onclick="this.parentElement.remove()">
+      <i class="ph-bold ph-x"></i>
+    </button>
+  </div>
+
+</div>
+
+<!--
+  TOAST JAVASCRIPT HELPER:
+
+  function showToast(type, title, text) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast toast-' + type;
+    toast.innerHTML = `
+      <div class="toast-icon">
+        <i class="ph-bold ph-${type === 'success' ? 'check-circle' : type === 'error' ? 'warning-circle' : type === 'warning' ? 'warning' : 'info'}"></i>
+      </div>
+      <div class="toast-content">
+        <div class="toast-title">${title}</div>
+        <div class="toast-text">${text}</div>
+      </div>
+      <button class="toast-close" onclick="this.parentElement.remove()">
+        <i class="ph-bold ph-x"></i>
+      </button>
+    `;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 5000);
+  }
+
+  // Usage:
+  showToast('success', 'Saved', 'Profile updated successfully.');
+  showToast('error', 'Error', 'Failed to delete user.');
+-->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     10. DROPDOWN MENU
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- Standalone Dropdown (click to toggle) -->
+<div class="dropdown">
+  <button class="btn btn-outline" data-dropdown="exampleDropdown">
+    <i class="ph-bold ph-caret-down" style="font-size: 14px;"></i>
+    Options
+  </button>
+  <div class="dropdown-menu" id="exampleDropdown">
+    <div class="dropdown-item">
+      <i class="ph-bold ph-pencil-simple"></i>
+      <span>Edit</span>
+    </div>
+    <div class="dropdown-item">
+      <i class="ph-bold ph-copy"></i>
+      <span>Duplicate</span>
+    </div>
+    <div class="dropdown-item">
+      <i class="ph-bold ph-archive"></i>
+      <span>Archive</span>
+    </div>
+    <div class="dropdown-divider"></div>
+    <div class="dropdown-item" style="color: var(--danger);">
+      <i class="ph-bold ph-trash"></i>
+      <span>Delete</span>
+    </div>
+  </div>
+</div>
+
+<!--
+  DROPDOWN NOTES:
+  - Toggle is handled by main.js via the data-dropdown attribute.
+  - The data-dropdown value must match the dropdown-menu's id.
+  - Clicking outside auto-closes all open dropdowns.
+  - Use .dropdown-divider for separator lines.
+-->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     11. ANIMATION CLASSES
+     ═══════════════════════════════════════════════════════════
+
+     Add these classes to any element for staggered entry:
+
+     class="animate-fade-in-up"                    → Base animation
+     class="animate-fade-in-up animate-delay-1"    → 60ms delay
+     class="animate-fade-in-up animate-delay-2"    → 120ms delay
+     class="animate-fade-in-up animate-delay-3"    → 180ms delay
+     class="animate-fade-in-up animate-delay-4"    → 240ms delay
+     class="animate-fade-in-up animate-delay-5"    → 300ms delay
+     class="animate-fade-in-up animate-delay-6"    → 360ms delay
+
+     ═══════════════════════════════════════════════════════════ -->

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — SaaSBoard Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ─── SIDEBAR ─────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <div class="sidebar-brand">Saas<span>Board</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Main</div>
+        <a href="dashboard.html" class="nav-link"><i class="ph-bold ph-squares-four"></i><span>Dashboard</span></a>
+        <a href="users.html" class="nav-link"><i class="ph-bold ph-users-three"></i><span>Users</span></a>
+        <a href="analytics.html" class="nav-link"><i class="ph-bold ph-chart-line-up"></i><span>Analytics</span></a>
+        <a href="notifications.html" class="nav-link"><i class="ph-bold ph-bell-ringing"></i><span>Notifications</span><span class="badge">4</span></a>
+        <div class="nav-section-title">Account</div>
+        <a href="settings.html" class="nav-link active"><i class="ph-bold ph-gear-six"></i><span>Settings</span></a>
+        <a href="profile.html" class="nav-link"><i class="ph-bold ph-user-circle"></i><span>Profile</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">RA</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Rajesh Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+          <i class="ph-bold ph-caret-up-down" style="color: var(--text-tertiary); font-size: 14px;"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── MAIN CONTENT ────────────────────────────────────── -->
+    <main class="main-content">
+
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar"><i class="ph-bold ph-list"></i></button>
+          <div class="search-box">
+            <i class="ph-bold ph-magnifying-glass"></i>
+            <input type="text" placeholder="Search anything… (Ctrl+K)">
+          </div>
+        </div>
+        <div class="navbar-right">
+          <button class="navbar-btn" id="darkModeBtn" aria-label="Toggle dark mode"><i class="ph-bold ph-moon" id="darkModeIcon"></i></button>
+          <div class="dropdown">
+            <button class="navbar-btn" data-dropdown="notifDropdown" aria-label="Notifications"><i class="ph-bold ph-bell"></i><span class="notification-dot"></span></button>
+            <div class="dropdown-menu" id="notifDropdown" style="width: 300px;">
+              <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-color);"><div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Notifications</div></div>
+              <a href="notifications.html" class="dropdown-item" style="justify-content: center; color: var(--primary-500); font-weight: 600; font-size: 13px;">View all notifications</a>
+            </div>
+          </div>
+          <div class="navbar-divider"></div>
+          <div class="dropdown">
+            <div class="navbar-user" data-dropdown="userDropdown">
+              <div class="navbar-user-avatar">RA</div>
+              <div class="navbar-user-info"><div class="navbar-user-name">Rajesh Admin</div><div class="navbar-user-role">Administrator</div></div>
+              <i class="ph-bold ph-caret-down" style="color: var(--text-tertiary); font-size: 12px; margin-left: 2px;"></i>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <a href="profile.html" class="dropdown-item"><i class="ph-bold ph-user"></i><span>My Profile</span></a>
+              <a href="settings.html" class="dropdown-item"><i class="ph-bold ph-gear"></i><span>Settings</span></a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" style="color: var(--danger);"><i class="ph-bold ph-sign-out"></i><span>Sign Out</span></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ─── PAGE CONTENT ────────────────────────────────────── -->
+      <div class="page-content">
+
+        <div class="page-header animate-fade-in-up">
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Manage your account preferences and system configuration.</p>
+        </div>
+
+        <!-- ─── Tabs ───────────────────────────────────────────── -->
+        <div class="tabs animate-fade-in-up animate-delay-1" data-tab-group="settingsTabs">
+          <button class="tab-btn active" data-tab="profile">Profile</button>
+          <button class="tab-btn" data-tab="system">System</button>
+          <button class="tab-btn" data-tab="notifications">Notifications</button>
+          <button class="tab-btn" data-tab="password">Password</button>
+        </div>
+
+        <div id="settingsTabs">
+
+          <!-- ─── PROFILE TAB ────────────────────────────────────── -->
+          <div class="tab-content active" data-tab-content="profile">
+            <div class="chart-card animate-fade-in-up animate-delay-2" style="max-width: 700px;">
+              <div style="padding: 4px;">
+                <h3 style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Profile Settings</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 24px;">Update your personal information and display preferences.</p>
+
+                <!-- Avatar Upload -->
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                  <div style="width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, var(--primary-400), var(--primary-600)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 22px; font-family: 'Outfit', sans-serif; flex-shrink: 0;">RA</div>
+                  <div>
+                    <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Profile Photo</div>
+                    <div style="font-size: 12.5px; color: var(--text-tertiary); margin-bottom: 8px;">JPG, PNG, or GIF. Max 2MB.</div>
+                    <div style="display: flex; gap: 8px;">
+                      <button class="btn btn-primary" style="font-size: 12px; padding: 6px 14px;">Upload New</button>
+                      <button class="btn btn-outline" style="font-size: 12px; padding: 6px 14px;">Remove</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label">First Name</label>
+                    <input type="text" class="form-input" value="Rajesh">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" class="form-input" value="Admin">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-input" value="rajesh@saasboard.com">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-input" value="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bio</label>
+                  <textarea class="form-textarea" rows="3">Full-stack developer and admin of SaaSBoard Pro. Passionate about building great products.</textarea>
+                </div>
+
+                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px;">
+                  <button class="btn btn-outline">Cancel</button>
+                  <button class="btn btn-primary">Save Changes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── SYSTEM TAB ─────────────────────────────────────── -->
+          <div class="tab-content" data-tab-content="system">
+            <div class="chart-card animate-fade-in-up" style="max-width: 700px;">
+              <div style="padding: 4px;">
+                <h3 style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">System Preferences</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 24px;">Configure application behavior and display options.</p>
+
+                <div class="form-group">
+                  <label class="form-label">Language</label>
+                  <select class="form-select">
+                    <option selected>English (US)</option>
+                    <option>English (UK)</option>
+                    <option>Hindi</option>
+                    <option>Spanish</option>
+                    <option>French</option>
+                    <option>German</option>
+                    <option>Japanese</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Timezone</label>
+                  <select class="form-select">
+                    <option selected>Asia/Kolkata (IST, UTC+5:30)</option>
+                    <option>America/New_York (EST, UTC-5)</option>
+                    <option>America/Los_Angeles (PST, UTC-8)</option>
+                    <option>Europe/London (GMT, UTC+0)</option>
+                    <option>Europe/Berlin (CET, UTC+1)</option>
+                    <option>Asia/Tokyo (JST, UTC+9)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Date Format</label>
+                  <select class="form-select">
+                    <option selected>DD/MM/YYYY</option>
+                    <option>MM/DD/YYYY</option>
+                    <option>YYYY-MM-DD</option>
+                  </select>
+                </div>
+
+                <!-- Toggle Settings -->
+                <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 18px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                      <div style="font-size: 13.5px; font-weight: 600; color: var(--text-primary);">Dark Mode</div>
+                      <div style="font-size: 12.5px; color: var(--text-tertiary);">Use dark theme across the dashboard</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" data-setting="dark-mode">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                      <div style="font-size: 13.5px; font-weight: 600; color: var(--text-primary);">Compact Sidebar</div>
+                      <div style="font-size: 12.5px; color: var(--text-tertiary);">Minimize the sidebar to icons only</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" data-setting="compact-sidebar">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                      <div style="font-size: 13.5px; font-weight: 600; color: var(--text-primary);">Auto-refresh Data</div>
+                      <div style="font-size: 12.5px; color: var(--text-tertiary);">Automatically refresh dashboard data every 30 seconds</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" data-setting="auto-refresh" checked>
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                      <div style="font-size: 13.5px; font-weight: 600; color: var(--text-primary);">Analytics Tracking</div>
+                      <div style="font-size: 12.5px; color: var(--text-tertiary);">Allow usage analytics for platform improvements</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" data-setting="analytics-tracking" checked>
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 28px;">
+                  <button class="btn btn-outline">Reset to Default</button>
+                  <button class="btn btn-primary">Save Preferences</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── NOTIFICATIONS TAB ──────────────────────────────── -->
+          <div class="tab-content" data-tab-content="notifications">
+            <div class="chart-card animate-fade-in-up" style="max-width: 700px;">
+              <div style="padding: 4px;">
+                <h3 style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Notification Preferences</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 24px;">Choose how and when you want to be notified.</p>
+
+                <!-- Email Notifications -->
+                <div style="margin-bottom: 28px;">
+                  <h4 style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                    <i class="ph-bold ph-envelope" style="font-size: 16px; color: var(--primary-500);"></i>
+                    Email Notifications
+                  </h4>
+                  <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <div>
+                        <div style="font-size: 13.5px; font-weight: 500; color: var(--text-primary);">New user registrations</div>
+                        <div style="font-size: 12.5px; color: var(--text-tertiary);">Get notified when someone creates an account</div>
+                      </div>
+                      <label class="toggle-switch"><input type="checkbox" data-setting="email-new-user" checked><span class="toggle-slider"></span></label>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <div>
+                        <div style="font-size: 13.5px; font-weight: 500; color: var(--text-primary);">Payment alerts</div>
+                        <div style="font-size: 12.5px; color: var(--text-tertiary);">Receive email for successful and failed payments</div>
+                      </div>
+                      <label class="toggle-switch"><input type="checkbox" data-setting="email-payments" checked><span class="toggle-slider"></span></label>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <div>
+                        <div style="font-size: 13.5px; font-weight: 500; color: var(--text-primary);">Weekly digest</div>
+                        <div style="font-size: 12.5px; color: var(--text-tertiary);">Summary of key metrics every Monday</div>
+                      </div>
+                      <label class="toggle-switch"><input type="checkbox" data-setting="email-digest" checked><span class="toggle-slider"></span></label>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <div>
+                        <div style="font-size: 13.5px; font-weight: 500; color: var(--text-primary);">Marketing & product updates</div>
+                        <div style="font-size: 12.5px; color: var(--text-tertiary);">New features and promotional content</div>
+                      </div>
+                      <label class="toggle-switch"><input type="checkbox" data-setting="email-marketing"><span class="toggle-slider"></span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Push Notifications -->
+                <div>
+                  <h4 style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                    <i class="ph-bold ph-bell-ringing" style="font-size: 16px; color: var(--primary-500);"></i>
+                    Push Notifications
+                  </h4>
+                  <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <div>
+                        <div style="font-size: 13.5px; font-weight: 500; color: var(--text-primary);">System alerts</div>
+                        <div style="font-size: 12.5px; color: var(--text-tertiary);">Critical server and security notifications</div>
+                      </div>
+                      <label class="toggle-switch"><input type="checkbox" data-setting="push-system" checked><span class="toggle-slider"></span></label>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <div>
+                        <div style="font-size: 13.5px; font-weight: 500; color: var(--text-primary);">Real-time activity</div>
+                        <div style="font-size: 12.5px; color: var(--text-tertiary);">Live updates when actions occur on the platform</div>
+                      </div>
+                      <label class="toggle-switch"><input type="checkbox" data-setting="push-activity"><span class="toggle-slider"></span></label>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <div>
+                        <div style="font-size: 13.5px; font-weight: 500; color: var(--text-primary);">Sound alerts</div>
+                        <div style="font-size: 12.5px; color: var(--text-tertiary);">Play a sound for incoming notifications</div>
+                      </div>
+                      <label class="toggle-switch"><input type="checkbox" data-setting="push-sound"><span class="toggle-slider"></span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 28px;">
+                  <button class="btn btn-outline">Reset</button>
+                  <button class="btn btn-primary">Save Preferences</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── PASSWORD TAB ───────────────────────────────────── -->
+          <div class="tab-content" data-tab-content="password">
+            <div class="chart-card animate-fade-in-up" style="max-width: 700px;">
+              <div style="padding: 4px;">
+                <h3 style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Change Password</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 24px;">Ensure your account stays secure by using a strong password.</p>
+
+                <div class="form-group">
+                  <label class="form-label">Current Password</label>
+                  <input type="password" class="form-input" placeholder="Enter your current password">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">New Password</label>
+                  <input type="password" class="form-input" placeholder="Enter a new password">
+                  <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 6px;">Minimum 8 characters with at least one number and one symbol.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Confirm New Password</label>
+                  <input type="password" class="form-input" placeholder="Re-enter your new password">
+                </div>
+
+                <!-- Password Strength Indicator -->
+                <div style="margin-bottom: 20px;">
+                  <div style="font-size: 12.5px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px;">Password Strength</div>
+                  <div style="display: flex; gap: 4px;">
+                    <div style="flex: 1; height: 4px; border-radius: 99px; background: var(--success);"></div>
+                    <div style="flex: 1; height: 4px; border-radius: 99px; background: var(--success);"></div>
+                    <div style="flex: 1; height: 4px; border-radius: 99px; background: var(--success);"></div>
+                    <div style="flex: 1; height: 4px; border-radius: 99px; background: var(--border-color);"></div>
+                  </div>
+                  <div style="font-size: 12px; color: var(--success); margin-top: 4px;">Good — Add a symbol to make it stronger</div>
+                </div>
+
+                <!-- Two-Factor Auth -->
+                <div style="padding: 16px; background: var(--bg-body); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 20px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                      <div style="font-size: 14px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+                        <i class="ph-bold ph-shield-check" style="color: var(--success); font-size: 18px;"></i>
+                        Two-Factor Authentication
+                      </div>
+                      <div style="font-size: 12.5px; color: var(--text-tertiary); margin-top: 3px;">Add an extra layer of security to your account</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" data-setting="2fa" checked>
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                  <button class="btn btn-outline">Cancel</button>
+                  <button class="btn btn-primary">Update Password</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /#settingsTabs -->
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

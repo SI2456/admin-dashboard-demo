@@ -1,0 +1,143 @@
+<!--
+  ============================================================
+  COMPONENT: Top Navbar
+  SaaSBoard Pro — Reusable Component Reference
+  ============================================================
+
+  USAGE:
+  Place this navbar inside <main class="main-content"> as the
+  first child element, above <div class="page-content">.
+
+  DEPENDENCIES:
+  - assets/css/style.css
+  - assets/js/main.js (dark mode, dropdowns, keyboard shortcuts)
+  - Phosphor Icons CDN
+
+  FEATURES:
+  - Mobile hamburger menu (triggers sidebar)
+  - Global search with Ctrl+K shortcut
+  - Dark mode toggle with localStorage persistence
+  - Notification dropdown with badge
+  - User dropdown with profile/settings/logout
+  - Sticky positioning with glass-morphism blur
+  ============================================================
+-->
+
+<header class="top-navbar">
+
+  <!-- ─── Left Section ──────────────────────────────────────── -->
+  <div class="navbar-left">
+
+    <!-- Mobile Menu Button (hidden on desktop) -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar">
+      <i class="ph-bold ph-list"></i>
+    </button>
+
+    <!-- Search Box -->
+    <div class="search-box">
+      <i class="ph-bold ph-magnifying-glass"></i>
+      <input type="text" placeholder="Search anything… (Ctrl+K)">
+    </div>
+
+  </div>
+
+  <!-- ─── Right Section ─────────────────────────────────────── -->
+  <div class="navbar-right">
+
+    <!-- Dark Mode Toggle -->
+    <button class="navbar-btn" id="darkModeBtn" aria-label="Toggle dark mode">
+      <i class="ph-bold ph-moon" id="darkModeIcon"></i>
+    </button>
+
+    <!-- Notification Bell Dropdown -->
+    <div class="dropdown">
+      <button class="navbar-btn" data-dropdown="notifDropdown" aria-label="Notifications">
+        <i class="ph-bold ph-bell"></i>
+        <span class="notification-dot"></span>
+      </button>
+      <div class="dropdown-menu" id="notifDropdown" style="width: 300px;">
+        <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-color);">
+          <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Notifications</div>
+          <div style="font-size: 12px; color: var(--text-tertiary);">You have 4 unread messages</div>
+        </div>
+        <div class="dropdown-item">
+          <i class="ph-bold ph-user-plus" style="color: #6366f1;"></i>
+          <div>
+            <div style="font-size: 13px; font-weight: 500;">New user registered</div>
+            <div style="font-size: 11px; color: var(--text-tertiary);">2 min ago</div>
+          </div>
+        </div>
+        <div class="dropdown-item">
+          <i class="ph-bold ph-currency-dollar" style="color: #10b981;"></i>
+          <div>
+            <div style="font-size: 13px; font-weight: 500;">Payment received — $1,250</div>
+            <div style="font-size: 11px; color: var(--text-tertiary);">15 min ago</div>
+          </div>
+        </div>
+        <div class="dropdown-item">
+          <i class="ph-bold ph-warning" style="color: #f59e0b;"></i>
+          <div>
+            <div style="font-size: 13px; font-weight: 500;">Server CPU usage at 92%</div>
+            <div style="font-size: 11px; color: var(--text-tertiary);">1 hour ago</div>
+          </div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <a href="notifications.html" class="dropdown-item" style="justify-content: center; color: var(--primary-500); font-weight: 600; font-size: 13px;">
+          View all notifications
+        </a>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="navbar-divider"></div>
+
+    <!-- User Dropdown -->
+    <div class="dropdown">
+      <div class="navbar-user" data-dropdown="userDropdown">
+        <div class="navbar-user-avatar">RA</div>
+        <div class="navbar-user-info">
+          <div class="navbar-user-name">Rajesh Admin</div>
+          <div class="navbar-user-role">Administrator</div>
+        </div>
+        <i class="ph-bold ph-caret-down" style="color: var(--text-tertiary); font-size: 12px; margin-left: 2px;"></i>
+      </div>
+      <div class="dropdown-menu" id="userDropdown">
+        <a href="profile.html" class="dropdown-item">
+          <i class="ph-bold ph-user"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="settings.html" class="dropdown-item">
+          <i class="ph-bold ph-gear"></i>
+          <span>Settings</span>
+        </a>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item" style="color: var(--danger);">
+          <i class="ph-bold ph-sign-out"></i>
+          <span>Sign Out</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+
+<!--
+  ============================================================
+  CUSTOMIZATION NOTES:
+  ============================================================
+
+  1. SEARCH: The search box uses data-search-target attribute
+     to filter tables. See main.js for the implementation.
+
+  2. NOTIFICATIONS: Replace the hardcoded items inside
+     #notifDropdown with dynamic content via JS/API.
+
+  3. USER INFO: Update the avatar initials, name, and role
+     to match the logged-in user.
+
+  4. REMOVING ELEMENTS: Simply delete the corresponding
+     HTML block. The layout adjusts automatically.
+
+  ============================================================
+-->

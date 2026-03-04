@@ -1,0 +1,113 @@
+<!--
+  ============================================================
+  COMPONENT: Sidebar Navigation
+  SaaSBoard Pro — Reusable Component Reference
+  ============================================================
+
+  USAGE:
+  Copy this sidebar markup into any new page. Update the
+  "active" class on the relevant .nav-link for the current page.
+
+  DEPENDENCIES:
+  - assets/css/style.css
+  - assets/js/main.js (sidebar toggle + mobile overlay)
+  - Phosphor Icons CDN
+
+  CUSTOMIZATION:
+  - Add/remove nav links as needed
+  - Update badge counts dynamically via JS
+  - Swap the sidebar-logo letter and sidebar-brand text
+  - Update user info in .sidebar-footer
+  ============================================================
+-->
+
+<!-- Sidebar Overlay (required for mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+
+  <!-- ─── Brand Header ──────────────────────────────────────── -->
+  <div class="sidebar-header">
+    <div class="sidebar-logo">S</div>
+    <div class="sidebar-brand">Saas<span>Board</span></div>
+  </div>
+
+  <!-- ─── Navigation Links ──────────────────────────────────── -->
+  <nav class="sidebar-nav">
+
+    <!-- Section: Main -->
+    <div class="nav-section-title">Main</div>
+
+    <a href="dashboard.html" class="nav-link active">
+      <!-- Add "active" class to highlight the current page -->
+      <i class="ph-bold ph-squares-four"></i>
+      <span>Dashboard</span>
+    </a>
+
+    <a href="users.html" class="nav-link">
+      <i class="ph-bold ph-users-three"></i>
+      <span>Users</span>
+    </a>
+
+    <a href="analytics.html" class="nav-link">
+      <i class="ph-bold ph-chart-line-up"></i>
+      <span>Analytics</span>
+    </a>
+
+    <a href="notifications.html" class="nav-link">
+      <i class="ph-bold ph-bell-ringing"></i>
+      <span>Notifications</span>
+      <!-- Optional notification badge -->
+      <span class="badge">4</span>
+    </a>
+
+    <!-- Section: Account -->
+    <div class="nav-section-title">Account</div>
+
+    <a href="settings.html" class="nav-link">
+      <i class="ph-bold ph-gear-six"></i>
+      <span>Settings</span>
+    </a>
+
+    <a href="profile.html" class="nav-link">
+      <i class="ph-bold ph-user-circle"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- ─── Footer User Info ──────────────────────────────────── -->
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar">RA</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name">Rajesh Admin</div>
+        <div class="sidebar-user-role">Administrator</div>
+      </div>
+      <i class="ph-bold ph-caret-up-down" style="color: var(--text-tertiary); font-size: 14px;"></i>
+    </div>
+  </div>
+
+</aside>
+
+
+<!--
+  ============================================================
+  HOW TO ADD A NEW NAV LINK:
+  ============================================================
+
+  <a href="your-page.html" class="nav-link">
+    <i class="ph-bold ph-icon-name"></i>
+    <span>Page Name</span>
+  </a>
+
+  Icon Reference: https://phosphoricons.com (use "ph-bold" weight)
+
+  ============================================================
+  HOW TO ADD A NEW SECTION:
+  ============================================================
+
+  <div class="nav-section-title">Section Name</div>
+
+  ============================================================
+-->

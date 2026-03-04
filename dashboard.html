@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SaaSBoard Pro — Modern SaaS Admin Dashboard Template">
+  <title>Dashboard — SaaSBoard Pro</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons: Phosphor Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SIDEBAR OVERLAY (Mobile)
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       APP WRAPPER
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="app-wrapper">
+
+    <!-- ─── SIDEBAR ─────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Brand -->
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <div class="sidebar-brand">Saas<span>Board</span></div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Main</div>
+
+        <a href="dashboard.html" class="nav-link active">
+          <i class="ph-bold ph-squares-four"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="users.html" class="nav-link">
+          <i class="ph-bold ph-users-three"></i>
+          <span>Users</span>
+        </a>
+
+        <a href="analytics.html" class="nav-link">
+          <i class="ph-bold ph-chart-line-up"></i>
+          <span>Analytics</span>
+        </a>
+
+        <a href="notifications.html" class="nav-link">
+          <i class="ph-bold ph-bell-ringing"></i>
+          <span>Notifications</span>
+          <span class="badge">4</span>
+        </a>
+
+        <div class="nav-section-title">Account</div>
+
+        <a href="settings.html" class="nav-link">
+          <i class="ph-bold ph-gear-six"></i>
+          <span>Settings</span>
+        </a>
+
+        <a href="profile.html" class="nav-link">
+          <i class="ph-bold ph-user-circle"></i>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer / User Info -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">RA</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Rajesh Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+          <i class="ph-bold ph-caret-up-down" style="color: var(--text-tertiary); font-size: 14px;"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── MAIN CONTENT ────────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- ─── TOP NAVBAR ──────────────────────────────────────── -->
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <!-- Mobile Menu Button -->
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar">
+            <i class="ph-bold ph-list"></i>
+          </button>
+
+          <!-- Search Box -->
+          <div class="search-box">
+            <i class="ph-bold ph-magnifying-glass"></i>
+            <input type="text" placeholder="Search anything… (Ctrl+K)">
+          </div>
+        </div>
+
+        <div class="navbar-right">
+          <!-- Dark Mode Toggle -->
+          <button class="navbar-btn" id="darkModeBtn" aria-label="Toggle dark mode">
+            <i class="ph-bold ph-moon" id="darkModeIcon"></i>
+          </button>
+
+          <!-- Notifications -->
+          <div class="dropdown">
+            <button class="navbar-btn" data-dropdown="notifDropdown" aria-label="Notifications">
+              <i class="ph-bold ph-bell"></i>
+              <span class="notification-dot"></span>
+            </button>
+            <div class="dropdown-menu" id="notifDropdown" style="width: 300px;">
+              <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-color);">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Notifications</div>
+                <div style="font-size: 12px; color: var(--text-tertiary);">You have 4 unread messages</div>
+              </div>
+              <div class="dropdown-item">
+                <i class="ph-bold ph-user-plus" style="color: #6366f1;"></i>
+                <div>
+                  <div style="font-size: 13px; font-weight: 500;">New user registered</div>
+                  <div style="font-size: 11px; color: var(--text-tertiary);">2 min ago</div>
+                </div>
+              </div>
+              <div class="dropdown-item">
+                <i class="ph-bold ph-currency-dollar" style="color: #10b981;"></i>
+                <div>
+                  <div style="font-size: 13px; font-weight: 500;">Payment received — $1,250</div>
+                  <div style="font-size: 11px; color: var(--text-tertiary);">15 min ago</div>
+                </div>
+              </div>
+              <div class="dropdown-item">
+                <i class="ph-bold ph-warning" style="color: #f59e0b;"></i>
+                <div>
+                  <div style="font-size: 13px; font-weight: 500;">Server CPU usage at 92%</div>
+                  <div style="font-size: 11px; color: var(--text-tertiary);">1 hour ago</div>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="notifications.html" class="dropdown-item" style="justify-content: center; color: var(--primary-500); font-weight: 600; font-size: 13px;">
+                View all notifications
+              </a>
+            </div>
+          </div>
+
+          <div class="navbar-divider"></div>
+
+          <!-- User Menu -->
+          <div class="dropdown">
+            <div class="navbar-user" data-dropdown="userDropdown">
+              <div class="navbar-user-avatar">RA</div>
+              <div class="navbar-user-info">
+                <div class="navbar-user-name">Rajesh Admin</div>
+                <div class="navbar-user-role">Administrator</div>
+              </div>
+              <i class="ph-bold ph-caret-down" style="color: var(--text-tertiary); font-size: 12px; margin-left: 2px;"></i>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <a href="profile.html" class="dropdown-item">
+                <i class="ph-bold ph-user"></i>
+                <span>My Profile</span>
+              </a>
+              <a href="settings.html" class="dropdown-item">
+                <i class="ph-bold ph-gear"></i>
+                <span>Settings</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" style="color: var(--danger);">
+                <i class="ph-bold ph-sign-out"></i>
+                <span>Sign Out</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ─── PAGE CONTENT ────────────────────────────────────── -->
+      <div class="page-content">
+
+        <!-- Page Header -->
+        <div class="page-header animate-fade-in-up">
+          <h1 class="page-title">Dashboard Overview</h1>
+          <p class="page-subtitle">Welcome back, Rajesh. Here's what's happening today.</p>
+        </div>
+
+        <!-- ─── STAT CARDS ─────────────────────────────────────── -->
+        <div class="stats-grid">
+
+          <!-- Total Users -->
+          <div class="stat-card animate-fade-in-up animate-delay-1">
+            <div class="stat-card-header">
+              <div class="stat-card-icon blue">
+                <i class="ph-bold ph-users"></i>
+              </div>
+              <div class="stat-card-trend up">
+                <i class="ph-bold ph-trend-up" style="font-size: 12px;"></i>
+                12.5%
+              </div>
+            </div>
+            <div class="stat-card-value">12,450</div>
+            <div class="stat-card-label">Total Users</div>
+          </div>
+
+          <!-- Revenue -->
+          <div class="stat-card animate-fade-in-up animate-delay-2">
+            <div class="stat-card-header">
+              <div class="stat-card-icon green">
+                <i class="ph-bold ph-currency-dollar"></i>
+              </div>
+              <div class="stat-card-trend up">
+                <i class="ph-bold ph-trend-up" style="font-size: 12px;"></i>
+                8.2%
+              </div>
+            </div>
+            <div class="stat-card-value">$45,200</div>
+            <div class="stat-card-label">Revenue</div>
+          </div>
+
+          <!-- Active Sessions -->
+          <div class="stat-card animate-fade-in-up animate-delay-3">
+            <div class="stat-card-header">
+              <div class="stat-card-icon purple">
+                <i class="ph-bold ph-lightning"></i>
+              </div>
+              <div class="stat-card-trend down">
+                <i class="ph-bold ph-trend-down" style="font-size: 12px;"></i>
+                3.1%
+              </div>
+            </div>
+            <div class="stat-card-value">1,240</div>
+            <div class="stat-card-label">Active Sessions</div>
+          </div>
+
+          <!-- New Signups -->
+          <div class="stat-card animate-fade-in-up animate-delay-4">
+            <div class="stat-card-header">
+              <div class="stat-card-icon amber">
+                <i class="ph-bold ph-user-plus"></i>
+              </div>
+              <div class="stat-card-trend up">
+                <i class="ph-bold ph-trend-up" style="font-size: 12px;"></i>
+                24.3%
+              </div>
+            </div>
+            <div class="stat-card-value">320</div>
+            <div class="stat-card-label">New Signups</div>
+          </div>
+        </div>
+
+        <!-- ─── CHART SECTION ──────────────────────────────────── -->
+        <div class="charts-grid animate-fade-in-up animate-delay-5">
+
+          <!-- Monthly Revenue Chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div class="chart-card-title">Monthly Revenue</div>
+                <div class="chart-card-subtitle">Revenue vs Expenses over the year</div>
+              </div>
+              <div class="chart-filter-btns">
+                <button class="chart-filter-btn active">12M</button>
+                <button class="chart-filter-btn">6M</button>
+                <button class="chart-filter-btn">30D</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Traffic Sources Chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div class="chart-card-title">Traffic Sources</div>
+                <div class="chart-card-subtitle">Where your visitors come from</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="trafficChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── RECENT USERS TABLE ─────────────────────────────── -->
+        <div class="table-card animate-fade-in-up animate-delay-6">
+          <div class="table-card-header">
+            <div class="table-card-title">Recent Users</div>
+            <a href="users.html" class="btn btn-outline" style="font-size: 12.5px; padding: 7px 14px;">
+              View All
+              <i class="ph-bold ph-arrow-right" style="font-size: 13px;"></i>
+            </a>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #6366f1, #818cf8);">AS</div>
+                      <div>
+                        <div class="user-cell-name">Aarav Sharma</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3958584b584f174a51584b5458795c54585055175a5654">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Admin</span></td>
+                  <td>
+                    <span class="badge-status active">
+                      <span class="badge-status-dot"></span>Active
+                    </span>
+                  </td>
+                  <td style="color: var(--text-secondary);">Mar 1, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #10b981, #34d399);">PR</div>
+                      <div>
+                        <div class="user-cell-name">Priya Reddy</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c4b4b6adbda5eab6a1a0a0bd84a1a9a5ada8eaa7aba9">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Editor</span></td>
+                  <td>
+                    <span class="badge-status active">
+                      <span class="badge-status-dot"></span>Active
+                    </span>
+                  </td>
+                  <td style="color: var(--text-secondary);">Feb 24, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">MK</div>
+                      <div>
+                        <div class="user-cell-name">Meera Kapoor</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="87eae2e2f5e6a9ecc7e2eae6eeeba9e4e8ea">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Viewer</span></td>
+                  <td>
+                    <span class="badge-status pending">
+                      <span class="badge-status-dot"></span>Pending
+                    </span>
+                  </td>
+                  <td style="color: var(--text-secondary);">Feb 18, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">RJ</div>
+                      <div>
+                        <div class="user-cell-name">Rohan Joshi</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="73011c1b121d5d1933161e121a1f5d101c1e">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Editor</span></td>
+                  <td>
+                    <span class="badge-status active">
+                      <span class="badge-status-dot"></span>Active
+                    </span>
+                  </td>
+                  <td style="color: var(--text-secondary);">Feb 10, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #ef4444, #f87171);">NP</div>
+                      <div>
+                        <div class="user-cell-name">Neha Patel</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0a646f626b247a6b7e6f664a6f676b636624696567">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Viewer</span></td>
+                  <td>
+                    <span class="badge-status inactive">
+                      <span class="badge-status-dot"></span>Inactive
+                    </span>
+                  </td>
+                  <td style="color: var(--text-secondary);">Jan 28, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <div class="pagination-info">Showing 1-5 of 12,450 users</div>
+            <div class="pagination-btns">
+              <button class="pagination-btn"><i class="

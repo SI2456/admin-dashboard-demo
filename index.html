@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SaaSBoard Pro — Modern SaaS Admin Dashboard Template">
+  <title>SaaSBoard Pro — Admin Dashboard Template</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .landing-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-body);
+      padding: 24px;
+    }
+
+    .landing-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 48px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    .landing-logo {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 26px;
+      font-family: 'Outfit', sans-serif;
+      margin: 0 auto 24px;
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+    }
+
+    .landing-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .landing-title span {
+      color: var(--primary-500);
+    }
+
+    .landing-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .landing-pages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .landing-page-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .landing-page-link:hover {
+      border-color: var(--primary-400);
+      background: var(--primary-50);
+      color: var(--primary-600);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .dark .landing-page-link:hover {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary-400);
+    }
+
+    .landing-page-link i {
+      font-size: 18px;
+      color: var(--primary-500);
+      width: 22px;
+      text-align: center;
+    }
+
+    .landing-enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+    }
+
+    .landing-enter-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.45);
+    }
+
+    .landing-footer {
+      margin-top: 28px;
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+    }
+
+    .landing-dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .landing-dark-toggle:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 480px) {
+      .landing-card { padding: 32px 24px; }
+      .landing-pages { grid-template-columns: 1fr; }
+      .landing-title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dark Mode Toggle -->
+  <button class="landing-dark-toggle" id="darkModeBtn" aria-label="Toggle dark mode">
+    <i class="ph-bold ph-moon" id="darkModeIcon"></i>
+  </button>
+
+  <div class="landing-wrapper">
+    <div class="landing-card">
+
+      <div class="landing-logo">S</div>
+      <h1 class="landing-title">Saas<span>Board</span> Pro</h1>
+      <p class="landing-subtitle">
+        A premium, production-ready admin dashboard template. 
+        Built with HTML5, CSS3, Chart.js, and Vanilla JavaScript.
+      </p>
+
+      <!-- Quick Links to All Pages -->
+      <div class="landing-pages">
+        <a href="dashboard.html" class="landing-page-link">
+          <i class="ph-bold ph-squares-four"></i> Dashboard
+        </a>
+        <a href="users.html" class="landing-page-link">
+          <i class="ph-bold ph-users-three"></i> Users
+        </a>
+        <a href="analytics.html" class="landing-page-link">
+          <i class="ph-bold ph-chart-line-up"></i> Analytics
+        </a>
+        <a href="notifications.html" class="landing-page-link">
+          <i class="ph-bold ph-bell-ringing"></i> Notifications
+        </a>
+        <a href="settings.html" class="landing-page-link">
+          <i class="ph-bold ph-gear-six"></i> Settings
+        </a>
+        <a href="profile.html" class="landing-page-link">
+          <i class="ph-bold ph-user-circle"></i> Profile
+        </a>
+      </div>
+
+      <a href="dashboard.html" class="landing-enter-btn">
+        Enter Dashboard
+        <i class="ph-bold ph-arrow-right"></i>
+      </a>
+
+      <div class="landing-footer">
+        v1.0.0 &nbsp;·&nbsp; 6 Pages &nbsp;·&nbsp; Dark Mode &nbsp;·&nbsp; Chart.js &nbsp;·&nbsp; Fully Responsive
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Minimal JS for dark mode on this page -->
+  <script>
+    (function() {
+      const body = document.body;
+      const btn = document.getElementById('darkModeBtn');
+      const icon = document.getElementById('darkModeIcon');
+      const saved = localStorage.getItem('saasboard-dark-mode');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'true' || (saved === null && prefersDark)) {
+        body.classList.add('dark');
+        icon.className = 'ph-bold ph-sun';
+      }
+      btn.addEventListener('click', function() {
+        const isDark = body.classList.toggle('dark');
+        localStorage.setItem('saasboard-dark-mode', isDark);
+        icon.className = isDark ? 'ph-bold ph-sun' : 'ph-bold ph-moon';
+      });
+    })();
+  </script>
+</body>
+</html>

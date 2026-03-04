@@ -1,0 +1,263 @@
+<!--
+  ============================================================
+  COMPONENT: Table Variants
+  SaaSBoard Pro — Reusable Component Reference
+  ============================================================
+
+  This file contains all table patterns used in the template.
+  Copy any table variant into your page and customize.
+
+  DEPENDENCIES:
+  - assets/css/style.css
+  - assets/js/main.js (search filtering via data-search-target)
+  - Phosphor Icons CDN
+
+  ============================================================
+-->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     1. FULL DATA TABLE — With search, filter, export, pagination
+     ═══════════════════════════════════════════════════════════ -->
+
+<div class="table-card">
+
+  <!-- Table Header with Actions -->
+  <div class="table-card-header">
+    <div class="table-card-title">All Users</div>
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+
+      <!-- Live Search (filters rows by content) -->
+      <div class="search-box" style="width: 240px;">
+        <i class="ph-bold ph-magnifying-glass"></i>
+        <input type="text" placeholder="Search users…" data-search-target="tableBody">
+        <!--
+          data-search-target should match the <tbody> id.
+          main.js handles filtering automatically.
+        -->
+      </div>
+
+      <!-- Filter Dropdown -->
+      <div class="dropdown">
+        <button class="btn btn-outline" data-dropdown="filterMenu" style="font-size: 12.5px; padding: 7px 14px;">
+          <i class="ph-bold ph-funnel" style="font-size: 14px;"></i>
+          Filter
+        </button>
+        <div class="dropdown-menu" id="filterMenu">
+          <div class="dropdown-item"><i class="ph-bold ph-check-circle"></i><span>Active</span></div>
+          <div class="dropdown-item"><i class="ph-bold ph-hourglass"></i><span>Pending</span></div>
+          <div class="dropdown-item"><i class="ph-bold ph-x-circle"></i><span>Inactive</span></div>
+        </div>
+      </div>
+
+      <!-- Export Button -->
+      <button class="btn btn-outline" style="font-size: 12.5px; padding: 7px 14px;">
+        <i class="ph-bold ph-download-simple" style="font-size: 14px;"></i>
+        Export
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <label style="display: flex; align-items: center; cursor: pointer;">
+              <input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;">
+            </label>
+          </th>
+          <th>User</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Last Login</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- Row Template -->
+        <tr>
+          <td>
+            <input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;">
+          </td>
+          <td>
+            <div class="user-cell">
+              <div class="user-cell-avatar" style="background: linear-gradient(135deg, #6366f1, #818cf8);">AS</div>
+              <div>
+                <div class="user-cell-name">Aarav Sharma</div>
+                <div class="user-cell-email">aarav.sharma@email.com</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge-role">Admin</span></td>
+          <td>
+            <span class="badge-status active">
+              <span class="badge-status-dot"></span>Active
+            </span>
+          </td>
+          <td style="color: var(--text-secondary);">Today, 10:45 AM</td>
+          <td>
+            <div class="action-btns">
+              <button class="action-btn" title="View"><i class="ph-bold ph-eye"></i></button>
+              <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+              <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+        <!-- Add more rows as needed -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <div class="pagination-info">Showing 1-10 of 12,450 users</div>
+    <div class="pagination-btns">
+      <button class="pagination-btn">
+        <i class="ph-bold ph-caret-left" style="font-size: 12px;"></i>
+      </button>
+      <button class="pagination-btn active">1</button>
+      <button class="pagination-btn">2</button>
+      <button class="pagination-btn">3</button>
+      <button class="pagination-btn">…</button>
+      <button class="pagination-btn">99</button>
+      <button class="pagination-btn">
+        <i class="ph-bold ph-caret-right" style="font-size: 12px;"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     2. SIMPLE TABLE — Minimal table without search/pagination
+     ═══════════════════════════════════════════════════════════ -->
+
+<div class="table-card">
+  <div class="table-card-header">
+    <div class="table-card-title">Top Performing Pages</div>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Page</th>
+          <th>Views</th>
+          <th>Visitors</th>
+          <th>Bounce Rate</th>
+          <th>Avg. Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight: 600;">/pricing</td>
+          <td>42,580</td>
+          <td>31,240</td>
+          <td><span style="color: var(--success);">24.3%</span></td>
+          <td>3m 45s</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">/features</td>
+          <td>38,120</td>
+          <td>28,900</td>
+          <td><span style="color: var(--success);">31.2%</span></td>
+          <td>2m 58s</td>
+        </tr>
+        <!-- Add more rows as needed -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     3. COMPACT TABLE — With View All link (dashboard style)
+     ═══════════════════════════════════════════════════════════ -->
+
+<div class="table-card">
+  <div class="table-card-header">
+    <div class="table-card-title">Recent Users</div>
+    <a href="users.html" class="btn btn-outline" style="font-size: 12.5px; padding: 7px 14px;">
+      View All
+      <i class="ph-bold ph-arrow-right" style="font-size: 13px;"></i>
+    </a>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Joined</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="user-cell">
+              <div class="user-cell-avatar" style="background: linear-gradient(135deg, #6366f1, #818cf8);">AS</div>
+              <div>
+                <div class="user-cell-name">Aarav Sharma</div>
+                <div class="user-cell-email">aarav.sharma@email.com</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge-role">Admin</span></td>
+          <td>
+            <span class="badge-status active">
+              <span class="badge-status-dot"></span>Active
+            </span>
+          </td>
+          <td style="color: var(--text-secondary);">Mar 1, 2026</td>
+          <td>
+            <div class="action-btns">
+              <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+              <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+        <!-- Add more rows; show 5 max for dashboards -->
+      </tbody>
+    </table>
+  </div>
+  <!-- Optional: Simple pagination for compact tables -->
+  <div class="pagination">
+    <div class="pagination-info">Showing 1-5 of 12,450 users</div>
+    <div class="pagination-btns">
+      <button class="pagination-btn"><i class="ph-bold ph-caret-left" style="font-size: 12px;"></i></button>
+      <button class="pagination-btn active">1</button>
+      <button class="pagination-btn">2</button>
+      <button class="pagination-btn">3</button>
+      <button class="pagination-btn"><i class="ph-bold ph-caret-right" style="font-size: 12px;"></i></button>
+    </div>
+  </div>
+</div>
+
+
+<!--
+  ============================================================
+  AVATAR COLOR OPTIONS (for user-cell-avatar):
+  ============================================================
+
+  Indigo:  background: linear-gradient(135deg, #6366f1, #818cf8);
+  Green:   background: linear-gradient(135deg, #10b981, #34d399);
+  Amber:   background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  Blue:    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  Red:     background: linear-gradient(135deg, #ef4444, #f87171);
+  Purple:  background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+  Pink:    background: linear-gradient(135deg, #ec4899, #f472b6);
+  Teal:    background: linear-gradient(135deg, #14b8a6, #5eead4);
+
+  ============================================================
+  SEARCH FILTERING SETUP:
+  ============================================================
+
+  1. Add data-search-target="yourTbodyId" to the search input
+  2. Add id="yourTbodyId" to the <tbody> element
+  3. main.js handles the rest automatically
+
+  ============================================================
+-->

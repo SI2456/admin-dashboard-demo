@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — SaaSBoard Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ─── SIDEBAR ─────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <div class="sidebar-brand">Saas<span>Board</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Main</div>
+        <a href="dashboard.html" class="nav-link"><i class="ph-bold ph-squares-four"></i><span>Dashboard</span></a>
+        <a href="users.html" class="nav-link"><i class="ph-bold ph-users-three"></i><span>Users</span></a>
+        <a href="analytics.html" class="nav-link"><i class="ph-bold ph-chart-line-up"></i><span>Analytics</span></a>
+        <a href="notifications.html" class="nav-link"><i class="ph-bold ph-bell-ringing"></i><span>Notifications</span><span class="badge">4</span></a>
+        <div class="nav-section-title">Account</div>
+        <a href="settings.html" class="nav-link"><i class="ph-bold ph-gear-six"></i><span>Settings</span></a>
+        <a href="profile.html" class="nav-link active"><i class="ph-bold ph-user-circle"></i><span>Profile</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">RA</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Rajesh Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+          <i class="ph-bold ph-caret-up-down" style="color: var(--text-tertiary); font-size: 14px;"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── MAIN CONTENT ────────────────────────────────────── -->
+    <main class="main-content">
+
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar"><i class="ph-bold ph-list"></i></button>
+          <div class="search-box">
+            <i class="ph-bold ph-magnifying-glass"></i>
+            <input type="text" placeholder="Search anything… (Ctrl+K)">
+          </div>
+        </div>
+        <div class="navbar-right">
+          <button class="navbar-btn" id="darkModeBtn" aria-label="Toggle dark mode"><i class="ph-bold ph-moon" id="darkModeIcon"></i></button>
+          <div class="navbar-divider"></div>
+          <div class="dropdown">
+            <div class="navbar-user" data-dropdown="userDropdown">
+              <div class="navbar-user-avatar">RA</div>
+              <div class="navbar-user-info"><div class="navbar-user-name">Rajesh Admin</div><div class="navbar-user-role">Administrator</div></div>
+              <i class="ph-bold ph-caret-down" style="color: var(--text-tertiary); font-size: 12px; margin-left: 2px;"></i>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <a href="profile.html" class="dropdown-item"><i class="ph-bold ph-user"></i><span>My Profile</span></a>
+              <a href="settings.html" class="dropdown-item"><i class="ph-bold ph-gear"></i><span>Settings</span></a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" style="color: var(--danger);"><i class="ph-bold ph-sign-out"></i><span>Sign Out</span></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ─── PAGE CONTENT ────────────────────────────────────── -->
+      <div class="page-content">
+
+        <div class="page-header animate-fade-in-up">
+          <h1 class="page-title">My Profile</h1>
+          <p class="page-subtitle">View and edit your personal information and account details.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start;">
+
+          <!-- ─── Profile Card (Left) ─────────────────────────────── -->
+          <div class="chart-card animate-fade-in-up animate-delay-1" style="text-align: center;">
+            <div style="padding: 8px 8px 0;">
+              <!-- Avatar -->
+              <div style="width: 88px; height: 88px; border-radius: 18px; background: linear-gradient(135deg, var(--primary-400), var(--primary-700)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 32px; font-family: 'Outfit', sans-serif; margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(99, 102, 241, 0.25);">RA</div>
+
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">Rajesh Admin</h3>
+              <p style="font-size: 13px; color: var(--text-tertiary); margin-bottom: 16px;">Administrator</p>
+
+              <!-- Quick Stats -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 14px 0; margin-bottom: 16px;">
+                <div>
+                  <div style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: var(--text-primary);">142</div>
+                  <div style="font-size: 11.5px; color: var(--text-tertiary);">Projects</div>
+                </div>
+                <div style="border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color);">
+                  <div style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: var(--text-primary);">1.2K</div>
+                  <div style="font-size: 11.5px; color: var(--text-tertiary);">Tasks Done</div>
+                </div>
+                <div>
+                  <div style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: var(--text-primary);">98%</div>
+                  <div style="font-size: 11.5px; color: var(--text-tertiary);">Uptime</div>
+                </div>
+              </div>
+
+              <!-- Contact Info -->
+              <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <i class="ph-bold ph-envelope" style="font-size: 16px; color: var(--text-tertiary); width: 20px; text-align: center;"></i>
+                  <span style="font-size: 13px; color: var(--text-secondary);"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2351424946504b6350424250414c4251470d404c4e">[email&#160;protected]</a></span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <i class="ph-bold ph-phone" style="font-size: 16px; color: var(--text-tertiary); width: 20px; text-align: center;"></i>
+                  <span style="font-size: 13px; color: var(--text-secondary);">+91 98765 43210</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <i class="ph-bold ph-map-pin" style="font-size: 16px; color: var(--text-tertiary); width: 20px; text-align: center;"></i>
+                  <span style="font-size: 13px; color: var(--text-secondary);">Vadodara, Gujarat, India</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <i class="ph-bold ph-calendar" style="font-size: 16px; color: var(--text-tertiary); width: 20px; text-align: center;"></i>
+                  <span style="font-size: 13px; color: var(--text-secondary);">Joined Jan 15, 2025</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── Edit Forms (Right) ──────────────────────────────── -->
+          <div>
+
+            <!-- Personal Info -->
+            <div class="chart-card animate-fade-in-up animate-delay-2" style="margin-bottom: 24px;">
+              <div style="padding: 4px;">
+                <h3 style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Personal Information</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Keep your personal details up to date.</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label">First Name</label>
+                    <input type="text" class="form-input" value="Rajesh">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" class="form-input" value="Admin">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Display Name</label>
+                  <input type="text" class="form-input" value="Rajesh Admin">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" value="rajesh@saasboard.com">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" value="+91 98765 43210">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Bio</label>
+                  <textarea class="form-textarea" rows="3">Full-stack developer and admin of SaaSBoard Pro. Passionate about building great products and scaling startups.</textarea>
+                </div>
+
+                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px;">
+                  <button class="btn btn-outline">Discard</button>
+                  <button class="btn btn-primary">Save Changes</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Avatar Upload -->
+            <div class="chart-card animate-fade-in-up animate-delay-3" style="margin-bottom: 24px;">
+              <div style="padding: 4px;">
+                <h3 style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Profile Photo</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Upload a new photo or avatar for your profile.</p>
+
+                <!-- Drop Zone -->
+                <div style="border: 2px dashed var(--border-color); border-radius: 14px; padding: 40px 20px; text-align: center; transition: all 0.2s ease; cursor: pointer;" onmouseover="this.style.borderColor='var(--primary-400)';this.style.background='var(--bg-body)'" onmouseout="this.style.borderColor='var(--border-color)';this.style.background='transparent'">
+                  <i class="ph-bold ph-cloud-arrow-up" style="font-size: 36px; color: var(--primary-400); display: block; margin-bottom: 12px;"></i>
+                  <div style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Click to upload or drag and drop</div>
+                  <div style="font-size: 12.5px; color: var(--text-tertiary);">PNG, JPG, or GIF (max 2MB)</div>
+                </div>
+
+                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px;">
+                  <button class="btn btn-outline">Remove Current</button>
+                  <button class="btn btn-primary">Upload Photo</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Change Password -->
+            <div class="chart-card animate-fade-in-up animate-delay-4">
+              <div style="padding: 4px;">
+                <h3 style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Change Password</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Use a strong, unique password to protect your account.</p>
+
+                <div class="form-group">
+                  <label class="form-label">Current Password</label>
+                  <input type="password" class="form-input" placeholder="Enter current password">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <input type="password" class="form-input" placeholder="Enter new password">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-input" placeholder="Confirm new password">
+                  </div>
+                </div>
+
+                <div style="font-size: 12.5px; color: var(--text-tertiary); margin-bottom: 16px;">
+                  <i class="ph-bold ph-info" style="font-size: 13px;"></i>
+                  Password must be at least 8 characters with one uppercase, one number, and one symbol.
+                </div>
+
+                <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                  <button class="btn btn-outline">Cancel</button>
+                  <button class="btn btn-primary">Update Password</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ─── Recent Activity ────────────────────────────────── -->
+        <div class="table-card animate-fade-in-up animate-delay-5" style="margin-top: 24px;">
+          <div class="table-card-header">
+            <div class="table-card-title">Recent Activity</div>
+          </div>
+          <div class="notification-item">
+            <div class="notification-icon" style="background: var(--info-light); color: var(--info);"><i class="ph-bold ph-pencil-simple"></i></div>
+            <div class="notification-content">
+              <div class="notification-title">Profile updated</div>
+              <div class="notification-text">You changed your bio and phone number.</div>
+              <div class="notification-time">Today, 10:30 AM</div>
+            </div>
+          </div>
+          <div class="notification-item">
+            <div class="notification-icon" style="background: var(--success-light); color: var(--success);"><i class="ph-bold ph-sign-in"></i></div>
+            <div class="notification-content">
+              <div class="notification-title">Logged in</div>
+              <div class="notification-text">Successful login from Chrome on Windows — IP 103.25.42.18</div>
+              <div class="notification-time">Today, 9:15 AM</div>
+            </div>
+          </div>
+          <div class="notification-item">
+            <div class="notification-icon" style="background: var(--warning-light); color: var(--warning);"><i class="ph-bold ph-lock-key"></i></div>
+            <div class="notification-content">
+              <div class="notification-title">Password changed</div>
+              <div class="notification-text">You updated your account password.</div>
+              <div class="notification-time">Feb 28, 2026</div>
+            </div>
+          </div>
+          <div class="notification-item">
+            <div class="notification-icon" style="background: #f3e8ff; color: #9333ea;"><i class="ph-bold ph-shield-check"></i></div>
+            <div class="notification-content">
+              <div class="notification-title">Two-factor authentication enabled</div>
+              <div class="notification-text">2FA has been activated via authenticator app.</div>
+              <div class="notification-time">Feb 20, 2026</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Responsive fix for profile grid on mobile -->
+  <style>
+    @media (max-width: 768px) {
+      .page-content > div:nth-child(2) {
+        gr

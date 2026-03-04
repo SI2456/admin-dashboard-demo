@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users — SaaSBoard Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ─── SIDEBAR ─────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">S</div>
+        <div class="sidebar-brand">Saas<span>Board</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Main</div>
+        <a href="dashboard.html" class="nav-link">
+          <i class="ph-bold ph-squares-four"></i><span>Dashboard</span>
+        </a>
+        <a href="users.html" class="nav-link active">
+          <i class="ph-bold ph-users-three"></i><span>Users</span>
+        </a>
+        <a href="analytics.html" class="nav-link">
+          <i class="ph-bold ph-chart-line-up"></i><span>Analytics</span>
+        </a>
+        <a href="notifications.html" class="nav-link">
+          <i class="ph-bold ph-bell-ringing"></i><span>Notifications</span>
+          <span class="badge">4</span>
+        </a>
+        <div class="nav-section-title">Account</div>
+        <a href="settings.html" class="nav-link">
+          <i class="ph-bold ph-gear-six"></i><span>Settings</span>
+        </a>
+        <a href="profile.html" class="nav-link">
+          <i class="ph-bold ph-user-circle"></i><span>Profile</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">RA</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Rajesh Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+          <i class="ph-bold ph-caret-up-down" style="color: var(--text-tertiary); font-size: 14px;"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── MAIN CONTENT ────────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- ─── TOP NAVBAR ──────────────────────────────────────── -->
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar">
+            <i class="ph-bold ph-list"></i>
+          </button>
+          <div class="search-box">
+            <i class="ph-bold ph-magnifying-glass"></i>
+            <input type="text" placeholder="Search anything… (Ctrl+K)">
+          </div>
+        </div>
+        <div class="navbar-right">
+          <button class="navbar-btn" id="darkModeBtn" aria-label="Toggle dark mode">
+            <i class="ph-bold ph-moon" id="darkModeIcon"></i>
+          </button>
+          <div class="dropdown">
+            <button class="navbar-btn" data-dropdown="notifDropdown" aria-label="Notifications">
+              <i class="ph-bold ph-bell"></i>
+              <span class="notification-dot"></span>
+            </button>
+            <div class="dropdown-menu" id="notifDropdown" style="width: 300px;">
+              <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-color);">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Notifications</div>
+              </div>
+              <a href="notifications.html" class="dropdown-item" style="justify-content: center; color: var(--primary-500); font-weight: 600; font-size: 13px;">View all notifications</a>
+            </div>
+          </div>
+          <div class="navbar-divider"></div>
+          <div class="dropdown">
+            <div class="navbar-user" data-dropdown="userDropdown">
+              <div class="navbar-user-avatar">RA</div>
+              <div class="navbar-user-info">
+                <div class="navbar-user-name">Rajesh Admin</div>
+                <div class="navbar-user-role">Administrator</div>
+              </div>
+              <i class="ph-bold ph-caret-down" style="color: var(--text-tertiary); font-size: 12px; margin-left: 2px;"></i>
+            </div>
+            <div class="dropdown-menu" id="userDropdown">
+              <a href="profile.html" class="dropdown-item"><i class="ph-bold ph-user"></i><span>My Profile</span></a>
+              <a href="settings.html" class="dropdown-item"><i class="ph-bold ph-gear"></i><span>Settings</span></a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" style="color: var(--danger);"><i class="ph-bold ph-sign-out"></i><span>Sign Out</span></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ─── PAGE CONTENT ────────────────────────────────────── -->
+      <div class="page-content">
+
+        <!-- Page Header -->
+        <div class="page-header animate-fade-in-up">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h1 class="page-title">User Management</h1>
+              <p class="page-subtitle">Manage all registered users, roles, and permissions.</p>
+            </div>
+            <button class="btn btn-primary">
+              <i class="ph-bold ph-plus" style="font-size: 16px;"></i>
+              Add New User
+            </button>
+          </div>
+        </div>
+
+        <!-- ─── USERS STATS ROW ────────────────────────────────── -->
+        <div class="stats-grid animate-fade-in-up animate-delay-1">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon blue"><i class="ph-bold ph-users"></i></div>
+              <div class="stat-card-trend up"><i class="ph-bold ph-trend-up" style="font-size: 12px;"></i>12.5%</div>
+            </div>
+            <div class="stat-card-value">12,450</div>
+            <div class="stat-card-label">Total Users</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon green"><i class="ph-bold ph-check-circle"></i></div>
+              <div class="stat-card-trend up"><i class="ph-bold ph-trend-up" style="font-size: 12px;"></i>5.3%</div>
+            </div>
+            <div class="stat-card-value">10,832</div>
+            <div class="stat-card-label">Active Users</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon amber"><i class="ph-bold ph-hourglass"></i></div>
+            </div>
+            <div class="stat-card-value">847</div>
+            <div class="stat-card-label">Pending Verification</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon purple"><i class="ph-bold ph-prohibit"></i></div>
+              <div class="stat-card-trend down"><i class="ph-bold ph-trend-down" style="font-size: 12px;"></i>2.1%</div>
+            </div>
+            <div class="stat-card-value">771</div>
+            <div class="stat-card-label">Inactive / Suspended</div>
+          </div>
+        </div>
+
+        <!-- ─── USERS TABLE ────────────────────────────────────── -->
+        <div class="table-card animate-fade-in-up animate-delay-2">
+          <div class="table-card-header">
+            <div class="table-card-title">All Users</div>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <!-- Search Users -->
+              <div class="search-box" style="width: 240px;">
+                <i class="ph-bold ph-magnifying-glass"></i>
+                <input type="text" placeholder="Search users…" data-search-target="usersTableBody">
+              </div>
+              <!-- Filter Dropdown -->
+              <div class="dropdown">
+                <button class="btn btn-outline" data-dropdown="filterDropdown" style="font-size: 12.5px; padding: 7px 14px;">
+                  <i class="ph-bold ph-funnel" style="font-size: 14px;"></i>
+                  Filter
+                </button>
+                <div class="dropdown-menu" id="filterDropdown">
+                  <div class="dropdown-item"><i class="ph-bold ph-check-circle"></i><span>Active</span></div>
+                  <div class="dropdown-item"><i class="ph-bold ph-hourglass"></i><span>Pending</span></div>
+                  <div class="dropdown-item"><i class="ph-bold ph-x-circle"></i><span>Inactive</span></div>
+                  <div class="dropdown-divider"></div>
+                  <div class="dropdown-item"><i class="ph-bold ph-shield-check"></i><span>Admin</span></div>
+                  <div class="dropdown-item"><i class="ph-bold ph-pencil-line"></i><span>Editor</span></div>
+                  <div class="dropdown-item"><i class="ph-bold ph-eye"></i><span>Viewer</span></div>
+                </div>
+              </div>
+              <button class="btn btn-outline" style="font-size: 12.5px; padding: 7px 14px;">
+                <i class="ph-bold ph-download-simple" style="font-size: 14px;"></i>
+                Export
+              </button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                      <input type="checkbox" id="selectAll" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;">
+                    </label>
+                  </th>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Last Login</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- Row 1 -->
+                <tr>
+                  <td><input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;"></td>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #6366f1, #818cf8);">AS</div>
+                      <div>
+                        <div class="user-cell-name">Aarav Sharma</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5f3e3e2d3e29712c373e2d323e1f3a323e3633713c3032">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Admin</span></td>
+                  <td><span class="badge-status active"><span class="badge-status-dot"></span>Active</span></td>
+                  <td style="color: var(--text-secondary);">Today, 10:45 AM</td>
+                  <td style="color: var(--text-secondary);">Mar 1, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="View"><i class="ph-bold ph-eye"></i></button>
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                  <td><input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;"></td>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #10b981, #34d399);">PR</div>
+                      <div>
+                        <div class="user-cell-name">Priya Reddy</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0171736878602f736465657841646c60686d2f626e6c">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Editor</span></td>
+                  <td><span class="badge-status active"><span class="badge-status-dot"></span>Active</span></td>
+                  <td style="color: var(--text-secondary);">Today, 9:32 AM</td>
+                  <td style="color: var(--text-secondary);">Feb 24, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="View"><i class="ph-bold ph-eye"></i></button>
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 3 -->
+                <tr>
+                  <td><input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;"></td>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">MK</div>
+                      <div>
+                        <div class="user-cell-name">Meera Kapoor</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bed3dbdbccdf90d5fedbd3dfd7d290ddd1d3">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Viewer</span></td>
+                  <td><span class="badge-status pending"><span class="badge-status-dot"></span>Pending</span></td>
+                  <td style="color: var(--text-secondary);">Feb 20, 2026</td>
+                  <td style="color: var(--text-secondary);">Feb 18, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="View"><i class="ph-bold ph-eye"></i></button>
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 4 -->
+                <tr>
+                  <td><input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;"></td>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">RJ</div>
+                      <div>
+                        <div class="user-cell-name">Rohan Joshi</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8cfee3e4ede2a2e6cce9e1ede5e0a2efe3e1">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Editor</span></td>
+                  <td><span class="badge-status active"><span class="badge-status-dot"></span>Active</span></td>
+                  <td style="color: var(--text-secondary);">Today, 8:15 AM</td>
+                  <td style="color: var(--text-secondary);">Feb 10, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="View"><i class="ph-bold ph-eye"></i></button>
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 5 -->
+                <tr>
+                  <td><input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;"></td>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #ef4444, #f87171);">NP</div>
+                      <div>
+                        <div class="user-cell-name">Neha Patel</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="640a010c054a1405100108240109050d084a070b09">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Viewer</span></td>
+                  <td><span class="badge-status inactive"><span class="badge-status-dot"></span>Inactive</span></td>
+                  <td style="color: var(--text-secondary);">Jan 15, 2026</td>
+                  <td style="color: var(--text-secondary);">Jan 28, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="View"><i class="ph-bold ph-eye"></i></button>
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 6 -->
+                <tr>
+                  <td><input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;"></td>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">VN</div>
+                      <div>
+                        <div class="user-cell-name">Vikram Nair</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ef8e7e5fcefe3a0e0efe7fcceebe3efe7e2a0ede1e3">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Admin</span></td>
+                  <td><span class="badge-status active"><span class="badge-status-dot"></span>Active</span></td>
+                  <td style="color: var(--text-secondary);">Today, 7:50 AM</td>
+                  <td style="color: var(--text-secondary);">Jan 5, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="View"><i class="ph-bold ph-eye"></i></button>
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 7 -->
+                <tr>
+                  <td><input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;"></td>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #ec4899, #f472b6);">AD</div>
+                      <div>
+                        <div class="user-cell-name">Ananya Das</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="50313e313e29317e34312310353d31393c7e333f3d">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Editor</span></td>
+                  <td><span class="badge-status active"><span class="badge-status-dot"></span>Active</span></td>
+                  <td style="color: var(--text-secondary);">Yesterday, 4:20 PM</td>
+                  <td style="color: var(--text-secondary);">Dec 12, 2025</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="View"><i class="ph-bold ph-eye"></i></button>
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 8 -->
+                <tr>
+                  <td><input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;"></td>
+                  <td>
+                    <div class="user-cell">
+                      <div class="user-cell-avatar" style="background: linear-gradient(135deg, #14b8a6, #5eead4);">SK</div>
+                      <div>
+                        <div class="user-cell-name">Siddharth Kumar</div>
+                        <div class="user-cell-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="87f4eee3a9ecf2eae6f5c7e2eae6eeeba9e4e8ea">[email&#160;protected]</a></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge-role">Viewer</span></td>
+                  <td><span class="badge-status pending"><span class="badge-status-dot"></span>Pending</span></td>
+                  <td style="color: var(--text-secondary);">Never</td>
+                  <td style="color: var(--text-secondary);">Mar 2, 2026</td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="View"><i class="ph-bold ph-eye"></i></button>
+                      <button class="action-btn" title="Edit"><i class="ph-bold ph-pencil-simple"></i></button>
+                      <button class="action-btn" title="Delete"><i class="ph-bold ph
